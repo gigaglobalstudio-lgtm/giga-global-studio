@@ -458,9 +458,46 @@ html[data-infilm="1"]:not(.no-gl) .slate{opacity:.78}
 .merch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);margin-top:clamp(26px,3.4vw,44px)}
 .merch .fig{aspect-ratio:4/5}
 .merch li:last-child .fig img{object-position:38% 50%}
+.work a{text-underline-offset:3px}
+.work .more{margin-top:18px;font-size:14.5px}
+/* a strip of music-video frames under the two columns of a work */
+.reel{grid-column:1/-1;order:3}
+.reel-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;color:var(--sub);padding-bottom:12px;margin-bottom:clamp(10px,1.2vw,16px);border-bottom:1px solid var(--r)}
+.mv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.mv a{display:block;text-decoration:none}
+.mv .fig{position:relative;aspect-ratio:16/9}
+.mv .fig img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mv a:hover .fig img,.mv a:focus-visible .fig img{transform:scale(1.035)}
+.mv .fig::before{content:"";position:absolute;z-index:1;left:12px;bottom:12px;width:32px;height:32px;border-radius:50%;background:rgba(21,20,27,.66);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mv .fig::after{content:"";position:absolute;z-index:1;left:24.5px;bottom:22px;width:10px;height:12px;background:var(--paper);clip-path:polygon(0 0,100% 50%,0 100%)}
+.mv .cap-row{margin-top:10px}.mv .cap-row span:first-child{color:var(--paper)}
+/* the route of a walking campaign, drawn as one of the studio's own sheets: paper, peg holes, one pink line */
+.route{position:relative;margin:clamp(6px,1vw,14px) 0 0;padding:clamp(34px,3.6vw,52px) clamp(22px,3.4vw,52px) clamp(22px,2.6vw,36px);background:var(--paper);color:var(--ink);--r:var(--rule);--sub:var(--ink-2);--pk:var(--pink-ink)}
+.route .pegs{position:absolute;left:50%;top:clamp(12px,1.3vw,18px);width:clamp(120px,13vw,176px);height:auto;transform:translateX(-50%);fill:var(--ink);opacity:.86}
+.route-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:var(--sub)}
+.route-top b{font-weight:500;color:var(--pk)}
+.stops{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(14px,2.4vw,36px);margin:clamp(30px,3.6vw,54px) 0 clamp(26px,3vw,44px);padding-top:38px}
+.stops::before{content:"";position:absolute;left:6px;right:10px;top:8px;height:2px;border-radius:2px;background:var(--pink)}
+.stops::after{content:"";position:absolute;right:2px;top:3px;width:11px;height:11px;border-top:2px solid var(--pink);border-right:2px solid var(--pink);transform:rotate(45deg)}
+.stops li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.stops li::before{content:"";position:absolute;left:0;top:-36px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--pink)}
+.stops b{font-family:var(--latin);font-style:italic;font-weight:400;font-size:clamp(30px,3vw,46px);line-height:1;color:var(--pk)}
+.stops strong{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.75vw,26px);line-height:1.3;margin-top:2px}
+.stops i{font-style:normal;font-size:14.5px;line-height:1.5}
+.stops .tag{margin:4px 0 2px;color:var(--pk)}
+.stops em{font-style:normal;font-size:13.5px;line-height:1.55;color:var(--sub)}
+.route-how{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;padding-top:14px;border-top:1px solid var(--r);color:var(--sub)}
+.route-how b{font-weight:500;color:var(--ink);margin-right:clamp(14px,2vw,28px)}
+.route-how span+span::before{content:"→";margin:0 10px;color:var(--pk)}
+.route-how small{margin-left:auto;font-size:inherit;padding-left:16px}
+.kv.k2{grid-template-columns:auto 1fr auto 1fr}
+.work .credit{margin-top:16px;color:var(--sub)}
+@media (max-width:980px){.mv{grid-template-columns:1fr 1fr;gap:16px 10px}}
+@media (max-width:820px){.kv.k2{grid-template-columns:auto 1fr}}
+@media (max-width:720px){.stops{grid-template-columns:1fr;gap:22px;padding:0 0 0 34px}.stops::before,.stops::after{display:none}.stops li::before{left:-34px;top:10px}.stops li{gap:4px}.stops li:not(:last-child)::after{content:"";position:absolute;left:-28px;top:24px;width:2px;height:calc(100% + 8px);background:var(--pink)}.route-how b{flex-basis:100%;margin:0 0 2px}.route-how small{flex-basis:100%;margin:6px 0 0;padding:0}}
 .minor{display:grid;gap:clamp(14px,2vw,28px);padding-top:clamp(44px,6vw,84px);border-top:1px solid var(--r)}
 .minor-a,.minor-b{display:grid;gap:clamp(14px,2vw,28px)}
-.minor-a{grid-template-columns:repeat(2,minmax(0,1fr))}.minor-b{grid-template-columns:repeat(4,minmax(0,1fr))}
+.minor-a{grid-template-columns:repeat(2,minmax(0,1fr))}.minor-b{grid-template-columns:repeat(3,minmax(0,1fr))}
 .card{background:var(--card);padding:clamp(20px,2.2vw,30px);display:flex;flex-direction:column;gap:12px;min-width:0}
 .card .fig{aspect-ratio:16/9;margin:calc(clamp(20px,2.2vw,30px)*-1) calc(clamp(20px,2.2vw,30px)*-1) 6px}
 .card h4{font-family:var(--serif);font-weight:400;font-size:clamp(21px,1.8vw,26px);line-height:1.3}
@@ -472,7 +509,7 @@ html[data-infilm="1"]:not(.no-gl) .slate{opacity:.78}
 .nums span{font-size:12.5px;color:var(--sub)}
 .titles{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--serif);font-size:16px;color:var(--paper)}
 .card a{color:var(--paper);text-underline-offset:3px}
-@media (max-width:1100px){.minor-b{grid-template-columns:1fr 1fr}}
+@media (max-width:1100px){.minor-b{grid-template-columns:1fr 1fr}.minor-b .card:last-child{grid-column:1/-1}}
 @media (max-width:980px){.work{grid-template-columns:1fr}.work.flip .work-media{order:0}.merch{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.minor-a,.minor-b{grid-template-columns:1fr}}
 </style>
@@ -525,12 +562,46 @@ html[data-infilm="1"]:not(.no-gl) .slate{opacity:.78}
         <p class="body">순천의 공간을 배경으로 캐릭터 세계관과 애니메이션, 러닝 굿즈를 함께 개발했습니다. 남문터광장에서 출발해 동천을 지나 순천만습지에 닿는 이야기이고, 그 길은 실제 러닝 코스이기도 합니다.</p>
         <div class="tags"><span class="tag">카티보</span><span class="tag">닥터 블록</span><span class="tag">로코</span><span class="tag">렌</span></div>
         <dl class="kv">
-          <dt>Film</dt><dd>3D 애니메이션 순천편 · 뮤직비디오 2편</dd>
+          <dt>Film</dt><dd>3D 애니메이션 순천편 · 뮤직비디오 4편</dd>
           <dt>Goods</dt><dd>러닝 굿즈 12종 · 14SKU</dd>
           <dt>Event</dt><dd>남문터 문화런 2026.10.31 · 5K · 10K</dd>
+          <dt>Space</dt><dd>남문터광장 FYF 러닝카페</dd>
           <dt>Partner</dt><dd>순천문화재단 (지자체협업형)</dd>
           <dt>Program</dt><dd>2026 콘텐츠 IP 비즈니스(머천다이징) 지원사업 · 결과평가 성공</dd>
+          <dt>Site</dt><dd><a href="https://fyf-run.vercel.app/" rel="noopener">fyf-run.vercel.app</a></dd>
         </dl>
+      </div>
+      <div class="reel">
+        <p class="reel-h mono"><span>Bunker Sound · 공식 뮤직비디오 4편</span><a href="https://fyf-run.vercel.app/world/story" rel="noopener">FYF 사이트에서 재생</a></p>
+        <ul class="mv">
+          <li><a href="https://fyf-run.vercel.app/world/story" rel="noopener" aria-label="뮤직비디오 가보자고, FYF 사이트에서 재생"><figure class="fig"><img src="assets/fyf-mv-1.jpg" alt="뮤직비디오 〈가보자고〉의 한 장면: 골목 카페 앞에 선 크루 멤버" width="800" height="450" loading="lazy" decoding="async"></figure><p class="cap-row mono"><span>가보자고</span><span>크루의 낮 · 순천 골목</span></p></a></li>
+          <li><a href="https://fyf-run.vercel.app/world/story" rel="noopener" aria-label="뮤직비디오 ZOMBIE EYES, FYF 사이트에서 재생"><figure class="fig"><img src="assets/fyf-mv-2.jpg" alt="뮤직비디오 〈ZOMBIE EYES〉의 한 장면: 눈을 빛내며 웃는 카티보" width="800" height="450" loading="lazy" decoding="async"></figure><p class="cap-row mono"><span>ZOMBIE EYES</span><span>카티보의 밤</span></p></a></li>
+          <li><a href="https://fyf-run.vercel.app/world/story" rel="noopener" aria-label="뮤직비디오 FIND YOUR FLOW 록 버전, FYF 사이트에서 재생"><figure class="fig"><img src="assets/fyf-mv-3.jpg" alt="뮤직비디오 〈FIND YOUR FLOW〉 록 버전의 한 장면: 노을 진 꽃길을 달리는 크루" width="800" height="450" loading="lazy" decoding="async"></figure><p class="cap-row mono"><span>FIND YOUR FLOW</span><span>Rock ver. · 크루의 저녁</span></p></a></li>
+          <li><a href="https://fyf-run.vercel.app/world/story" rel="noopener" aria-label="뮤직비디오 TICK-TACK GRID SHAKE 3D 버전, FYF 사이트에서 재생"><figure class="fig"><img src="assets/fyf-mv-4.jpg" alt="뮤직비디오 〈TICK-TACK GRID SHAKE〉 3D 버전의 한 장면: 네온 무대에서 디제잉하는 렌" width="800" height="450" loading="lazy" decoding="async"></figure><p class="cap-row mono"><span>TICK-TACK GRID SHAKE</span><span>3D ver. · 밴드 라이브</span></p></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-media">
+        <div class="row r2">
+          <figure class="fig" style="aspect-ratio:4/5"><img src="assets/run-poster.jpg" alt="순천 문화런 1회차 공식 포스터: 2026년 10월 31일 토요일, 남문터광장 FYF 카페, 5KM와 10KM" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+          <figure class="fig" style="aspect-ratio:4/5"><img src="assets/run-course.jpg" alt="순천 문화런 코스 지도: FYF 러닝카페에서 출발해 동천을 따라 달리는 5K 왕복 코스와 10K 순환 코스" width="1000" height="1250" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+      <div>
+        <p class="work-label mono"><span class="tag on">Event</span>Culture Run · 2026.10.31</p>
+        <h3>순천 문화런<small>Suncheon Culture Run</small></h3>
+        <p class="lede">이야기 속 그 길을, 함께 달렸습니다.</p>
+        <p class="body">FYF 벙커버스의 무대인 남문터광장에서 출발해 동천을 따라 달리는 5K · 10K 러닝 프로그램. 공식 포스터와 코스 지도, 현장 스케치와 홍보 영상, 문화런 굿즈까지 하나의 톤으로 만들었습니다.</p>
+        <dl class="kv">
+          <dt>Date</dt><dd>1회차 2026.10.31 (토)</dd>
+          <dt>Course</dt><dd>5K 동천 왕복 · 10K 동천 순환 · 출발과 도착은 FYF 러닝카페</dd>
+          <dt>Film</dt><dd>현장 스케치 1분 41초 · 홍보 영상 42초</dd>
+          <dt>Goods</dt><dd>문화런 에코백 · 그래픽 반팔 티셔츠 · 스포츠 쿨타월</dd>
+          <dt>With</dt><dd>순천문화재단 · 전남정보문화산업진흥원</dd>
+        </dl>
+        <p class="more"><a href="https://fyf-run.vercel.app/club/culture-run" rel="noopener">현장 영상과 포스터 보기</a></p>
       </div>
     </article>
 
@@ -546,6 +617,41 @@ html[data-infilm="1"]:not(.no-gl) .slate{opacity:.78}
         <li><figure class="fig"><img src="assets/fyf-goods-3.jpg" alt="카티보 봉제인형 시안" width="368" height="460" loading="lazy" decoding="async"></figure><p class="cap-row mono"><span>FYF 봉제인형</span><span>Collectible</span></p></li>
         <li><figure class="fig"><img src="assets/sunny.jpg" alt="써니 첫봄 홍매화 디퓨저와 패키지" width="1536" height="1024" loading="lazy" decoding="async"></figure><p class="cap-row mono"><span>써니 첫봄 · 홍매화 디퓨저</span><span>2026.10</span></p></li>
       </ul>
+    </article>
+
+    <article class="work" style="grid-template-columns:1fr">
+      <div class="sec-h" style="margin:0;align-items:start">
+        <p class="work-label mono" style="grid-column:1/-1"><span class="tag on">Campaign</span>순천시 문화예술과 · 2026.10.10 – 12.31</p>
+        <div>
+          <h3 style="margin:0">둘리 × 순천<small>Dooly × Suncheon</small></h3>
+        </div>
+        <div>
+          <p class="lede">캐릭터를 따라, 원도심을 걷게 합니다.</p>
+          <p class="body">아기공룡 둘리와 순천시 캐릭터 루미 · 뚱이가 만난 「둘리, 순천으로 왔다삐야!」. 순천에 불시착한 둘리와 친구들의 흔적을 따라, 오천그린광장에서 원도심까지 네 거점을 걸어서 잇는 미션형 스탬프 투어입니다. 공동수급 대표사로 이야기와 동선, 거점별 연출 디자인, QR 퀴즈로 조각을 모으는 모바일 웹, 홍보 콘텐츠와 개막 행사까지 기획 · 연출했습니다.</p>
+        </div>
+      </div>
+      <div class="route">
+        <svg class="pegs" viewBox="0 0 240 12" aria-hidden="true" focusable="false"><rect x="0" y="3" width="34" height="6" rx="3"/><circle cx="120" cy="6" r="5.2"/><rect x="206" y="3" width="34" height="6" rx="3"/></svg>
+        <p class="route-top mono"><span><b>Route</b> · 둘리의 순천 탐험대</span><span>4 stops · 2026.10.10 – 12.31</span></p>
+        <ol class="stops">
+          <li><b>01</b><strong>오천그린광장</strong><i>흩어진 지도</i><span class="tag">만남의 조각</span><em>8m 둘리 대형 벌룬 · 둘리가 처음 떨어진 곳</em></li>
+          <li><b>02</b><strong>남문터광장</strong><i>도우너의 불시착</i><span class="tag">우정의 조각</span><em>둘리와 루미 · 뚱이의 첫 만남</em></li>
+          <li><b>03</b><strong>그림책도서관</strong><i>희동이의 약속</i><span class="tag">약속의 조각</span><em>타임코스모스 관문 · 타임머신 우체통</em></li>
+          <li><b>04</b><strong>장안여인숙</strong><i>비밀 야식 작전</i><span class="tag">가족의 조각</span><em>고길동의 방 · 마이콜 노래방</em></li>
+        </ol>
+        <p class="route-how mono"><b>How to play</b><span>QR 찍기</span><span>퀴즈 3문제</span><span>조각 스탬프</span><span>조각 수만큼 선물</span><small>기획 · 연출 Giga Global Studio</small></p>
+      </div>
+      <div>
+        <dl class="kv k2" style="margin-top:0">
+          <dt>Client</dt><dd>순천시 문화예술과</dd>
+          <dt>Role</dt><dd>공동수급 대표사 · 기획 · 연출</dd>
+          <dt>Opening</dt><dd>오늘은 둘리 DAY · 2026.10.10 남문터광장 · 김수정 작가 사인회 · 토크콘서트 · 야외 상영</dd>
+          <dt>Content</dt><dd>안내 리플릿 · 카드뉴스 26편 · 릴스 · 모션 포스터</dd>
+          <dt>Press</dt><dd><a href="https://www.namdonews.com/news/articleView.html?idxno=925885" rel="noopener">남도일보 2026.10.12</a> · <a href="https://www.m-i.kr/news/articleView.html?idxno=2005960" rel="noopener">매일일보 2026.10.14</a></dd>
+          <dt>Channel</dt><dd><a href="https://www.instagram.com/dooly061/" rel="noopener">인스타그램 @dooly061</a></dd>
+        </dl>
+        <p class="credit mono">아기공룡 둘리 ⓒ김수정/둘리나라 · 루미 · 뚱이 ⓒ순천시</p>
+      </div>
     </article>
 
     <article class="work">
@@ -581,13 +687,6 @@ html[data-infilm="1"]:not(.no-gl) .slate{opacity:.78}
         </article>
       </div>
       <div class="minor-b">
-        <article class="card">
-          <span class="mono">Campaign · 진행 중</span>
-          <h4>둘리 × 순천</h4>
-          <p>순천시 「둘리 IP 활용 콘텐츠 기획 · 연출」 공동수급 대표사. 원도심 네 곳을 잇는 탐험 이벤트의 홍보 디자인, 프로그램 안내, 현장 참여 콘텐츠를 맡고 있습니다.</p>
-          <p class="mono">2026.10.10 – 12.31 · 순천 원도심</p>
-          <p class="credit"><a href="https://www.instagram.com/dooly061/" rel="noopener">인스타그램 @dooly061</a></p>
-        </article>
         <article class="card">
           <span class="mono">Webtoon · 2024 – 2025</span>
           <h4>웹툰 제작 협업</h4>
@@ -696,7 +795,7 @@ html[data-infilm="1"]:not(.no-gl) .slate{opacity:.78}
           <tr role="row"><td role="cell">2026.05–11</td><td role="cell">웹툰 〈동남사진관〉</td><td role="cell">15화 제작 · 콘텐츠 IP 미디어믹스 지원사업</td><td role="cell"><span class="tag">결과평가 성공</span></td></tr>
           <tr role="row"><td role="cell">2026.08–11</td><td role="cell">FYF 벙커버스 IP</td><td role="cell">3D 애니메이션 · 굿즈 12종 · 콘텐츠 IP 비즈니스 지원사업</td><td role="cell"><span class="tag">결과평가 성공</span></td></tr>
           <tr role="row"><td role="cell">2026.08–11</td><td role="cell">GCC사관학교 3기 기업연계</td><td role="cell">기업연계 프로젝트 운영</td><td role="cell"></td></tr>
-          <tr role="row"><td role="cell">2026.09–12</td><td role="cell">둘리 IP 활용 콘텐츠</td><td role="cell">기획 · 연출 공동수급 대표사</td><td role="cell"><span class="tag on">진행 중</span></td></tr>
+          <tr role="row"><td role="cell">2026.09–12</td><td role="cell">둘리 IP 활용 콘텐츠</td><td role="cell">원도심 4거점 스탬프 투어 · 기획 · 연출 공동수급 대표사</td><td role="cell"><span class="tag on">진행 중</span></td></tr>
         </tbody>
       </table>
     </div>
